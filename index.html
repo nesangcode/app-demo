@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAINTIS — Sistem Informasi Manajemen Tugas Akhir · Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · macrostructure: Slide Deck · genre: modern-minimal · theme: Cobalt · anchor: ink-blue
+ * audience: rekruter information system · use: showcase SAINTIS untuk lamaran kerja · tone: modern-minimal
+ * pre-emit critique: P4 H5 E5 S4 R5 V4 */
+
+/* ───────────────────────── Deck tokens ───────────────────────── */
+:root {
+  --color-paper:      oklch(98.5% 0.004 250);
+  --color-surface:    oklch(96.2% 0.006 250);
+  --color-surface-2:  oklch(93.5% 0.008 250);
+  --color-border:     oklch(89% 0.01 250);
+  --color-ink:        oklch(24% 0.025 258);
+  --color-ink-soft:   oklch(45% 0.02 255);
+  --color-muted:      oklch(55% 0.018 250);
+  --color-accent:     oklch(54% 0.14 258);
+  --color-accent-ink: oklch(40% 0.12 258);
+  --color-accent-soft:oklch(95% 0.02 255);
+  --color-ok:         oklch(58% 0.13 155);
+  --color-warn:       oklch(65% 0.13 75);
+  --color-danger:     oklch(55% 0.18 25);
+
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --font-replica: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --space-xs: 4px;  --space-sm: 8px;  --space-md: 16px;
+  --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+
+  --text-xs: 12px; --text-sm: 14px; --text-md: 16px;
+  --text-lg: 20px; --text-xl: 28px; --text-2xl: 40px; --text-display: clamp(40px, 6vw, 72px);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-fast: 180ms; --dur-med: 320ms;
+  --rule: 1px solid var(--color-border);
+  --radius: 10px;
+}
+
+/* ───────────────────────── Deck base ───────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: clip; background: var(--color-paper); }
+body { font-family: var(--font-body); color: var(--color-ink); font-size: var(--text-md); line-height: 1.6; }
+h1, h2, h3 { font-family: var(--font-display); font-style: normal; line-height: 1.1; margin: 0; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; }
+
+#deck { position: relative; }
+.slide {
+  position: absolute; inset: 0;
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--space-xl) clamp(20px, 5vw, 72px) calc(var(--space-xl) + 56px);
+  opacity: 0; visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out), visibility 0s linear var(--dur-med);
+  overflow-y: auto;
+}
+.slide.is-active {
+  opacity: 1; visibility: visible; transform: translateY(0);
+  transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; }
+
+/* ───────────────────────── Deck chrome ───────────────────────── */
+#progress {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 50;
+  background: var(--color-accent);
+  width: 0;
+  transition: width var(--dur-med) var(--ease-out);
+}
+#navbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: var(--space-md) clamp(20px, 5vw, 72px);
+  background: linear-gradient(to top, var(--color-paper) 55%, transparent);
+}
+#counter {
+  font-family: var(--font-display); font-size: var(--text-sm); font-weight: 600;
+  color: var(--color-muted); letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.nav-btns { display: flex; gap: var(--space-sm); }
+.nav-btn {
+  font-family: var(--font-display); font-size: var(--text-md); font-weight: 600;
+  width: 46px; height: 46px; border-radius: 50%;
+  border: var(--rule); background: var(--color-paper); color: var(--color-ink);
+  cursor: pointer; display: grid; place-items: center;
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.nav-btn:hover:not(:disabled) { background: var(--color-surface-2); border-color: var(--color-muted); }
+.nav-btn:active:not(:disabled) { transform: scale(0.94); }
+.nav-btn:disabled { opacity: 0.35; cursor: default; }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
+
+.kicker {
+  font-family: var(--font-display); font-size: var(--text-sm); font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-ink);
+  margin-bottom: var(--space-md);
+}
+.slide h2 { font-size: clamp(28px, 4vw, var(--text-xl)); font-weight: 700; margin-bottom: var(--space-lg); overflow-wrap: anywhere; min-width: 0; }
+.lede { font-size: var(--text-lg); color: var(--color-ink-soft); max-width: 62ch; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xl); align-items: center; }
+@media (max-width: 900px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .slide { justify-content: flex-start; padding-top: clamp(48px, 8vh, 88px); }
+}
+.bullet-list { list-style: none; display: grid; gap: var(--space-md); }
+.bullet-list li {
+  display: flex; gap: var(--space-md); align-items: flex-start;
+  font-size: var(--text-md); color: var(--color-ink-soft);
+}
+.bullet-list .n {
+  font-family: var(--font-display); font-weight: 700; font-size: var(--text-sm);
+  color: var(--color-accent); border: 1.5px solid var(--color-accent-soft);
+  background: var(--color-accent-soft); border-radius: 8px;
+  min-width: 30px; height: 30px; display: grid; place-items: center; flex-shrink: 0;
+}
+.bullet-list strong { color: var(--color-ink); }
+
+/* QR decorative motif (hand-built SVG, Tier A) */
+.qr-motif { display: block; }
+.qr-motif rect { fill: var(--color-ink); }
+
+/* ───────────────────────── Slide-specific ───────────────────────── */
+.slide-cover .wrap { display: grid; gap: var(--space-xl); }
+.cover-title { font-size: clamp(52px, 8vw, 108px); font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; min-width: 0; }
+.cover-title .accent { color: var(--color-accent); }
+.cover-pitch { font-size: clamp(18px, 2.2vw, 24px); color: var(--color-ink-soft); max-width: 30ch; }
+.cover-meta { display: flex; flex-wrap: wrap; gap: var(--space-md); color: var(--color-muted); font-size: var(--text-sm); }
+.cover-meta span { border-left: 3px solid var(--color-accent); padding-left: var(--space-md); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+@media (max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); } }
+
+.pain-card, .sol-card, .role-card, .tech-card {
+  background: var(--color-paper); border: var(--rule); border-radius: var(--radius);
+  padding: var(--space-md) var(--space-lg);
+}
+.pain-card h3, .sol-card h3 { font-size: var(--text-md); font-weight: 600; margin-bottom: var(--space-xs); }
+.pain-card p, .sol-card p, .role-card p, .tech-card p { font-size: var(--text-sm); color: var(--color-muted); }
+.pain-card .mark { color: var(--color-danger); font-family: var(--font-display); font-weight: 700; }
+.sol-card .mark { color: var(--color-ok); font-family: var(--font-display); font-weight: 700; }
+
+.role-card h3 { font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); }
+.role-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+@media (max-width: 900px) { .role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .role-grid { grid-template-columns: minmax(0, 1fr); } }
+.role-note { margin-top: var(--space-lg); color: var(--color-muted); font-size: var(--text-sm); }
+
+.flow { counter-reset: flowstep; display: grid; gap: var(--space-sm); }
+.flow-step {
+  display: flex; align-items: center; gap: var(--space-md);
+  background: var(--color-paper); border: var(--rule); border-radius: var(--radius);
+  padding: var(--space-md) var(--space-lg);
+}
+.flow-step .n {
+  font-family: var(--font-display); font-weight: 700; color: var(--color-accent);
+  font-size: var(--text-md); min-width: 2ch; flex-shrink: 0;
+}
+.flow-step .who {
+  font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-muted); min-width: 15ch; flex-shrink: 0;
+}
+.flow-step .what { font-size: var(--text-md); color: var(--color-ink); }
+.flow-step .what small { display: block; color: var(--color-muted); font-size: var(--text-sm); }
+@media (max-width: 640px) { .flow-step { flex-wrap: wrap; } .flow-step .who { min-width: 0; } }
+
+.stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
+@media (max-width: 900px) { .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .stat-row { grid-template-columns: minmax(0, 1fr); } }
+.stat { border-top: 3px solid var(--color-accent); padding-top: var(--space-md); }
+.stat b { font-family: var(--font-display); font-size: clamp(34px, 4.5vw, 52px); font-weight: 700; display: block; line-height: 1; overflow-wrap: anywhere; min-width: 0; }
+.stat span { font-size: var(--text-sm); color: var(--color-muted); }
+.stat-note { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+
+.section-head { text-align: center; }
+.section-head h2 { font-size: clamp(34px, 5vw, 56px); }
+.section-head .lede { margin: 0 auto; }
+.section-head .uc-index {
+  margin: var(--space-xl) auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm);
+  max-width: 760px;
+}
+.uc-chip {
+  font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-soft);
+  border: var(--rule); border-radius: 999px; padding: 6px 14px; background: var(--color-paper);
+}
+
+/* showcase slide anatomy */
+.uc-slide .cols { align-items: start; }
+.uc-slide h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: var(--space-md); }
+.uc-slide .bullet-list { margin-bottom: var(--space-lg); }
+
+/* ───────────────────────── Replica frame ───────────────────────── */
+.replica-frame {
+  border: var(--rule); border-radius: 12px; background: var(--color-surface);
+  overflow: auto; max-height: 76vh; min-width: 0;
+  box-shadow: 0 8px 28px oklch(20% 0.03 258 / 0.06);
+}
+.replica-caption {
+  margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--color-muted);
+  text-align: center;
+}
+.replica { font-family: var(--font-replica); color: #1e2a52; font-size: 13px; line-height: 1.45; min-width: 660px; }
+
+/* app chrome: sidebar + main */
+.rp { display: flex; min-height: 430px; }
+.rp-side {
+  width: 220px; flex-shrink: 0; background: #fff; border-right: 1px solid #e6ebf3;
+  padding: 18px 14px;
+}
+.rp-logo { font-weight: 800; font-size: 16px; color: #435ebe; letter-spacing: 0.04em; margin-bottom: 18px; }
+.rp-hello { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #9aa3bb; margin: 0 0 12px; }
+.rp-user { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.rp-ava { width: 32px; height: 32px; border-radius: 50%; background: #e3e8f0; color: #4a5568; font-size: 11px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; }
+.rp-user b { font-size: 12.5px; display: block; }
+.rp-user small { font-size: 10.5px; color: #9aa3bb; }
+.rp-menu-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #9aa3bb; margin: 14px 0 8px; }
+.rp-menu { list-style: none; display: grid; gap: 2px; }
+.rp-menu a { text-decoration: none; color: #6b7796; font-size: 12.5px; font-weight: 500; display: flex; gap: 8px; align-items: center; padding: 7px 10px; border-radius: 8px; }
+.rp-menu .active a { background: #eef1fb; color: #3a4fb5; }
+.rp-menu .sub { padding-left: 26px; font-size: 12px; }
+.rp-main { flex: 1; padding: 20px 22px; background: #f6f8fb; min-width: 0; }
+.rp-title { font-size: 18px; font-weight: 700; color: #0f1b3d; margin: 0 0 14px; }
+
+/* bootstrap-ish atoms */
+.rc-card { background: #fff; border: 1px solid #e6ebf3; border-radius: 14px; padding: 18px 20px; }
+.rc-label { font-size: 11.5px; font-weight: 600; color: #0f1b3d; margin-bottom: 5px; display: block; }
+.rc-input, .rc-select {
+  width: 100%; border: 1px solid #d8dfeb; border-radius: 8px; background: #fff;
+  padding: 8px 12px; font-size: 13px; color: #1e2a52; font-family: inherit;
+}
+.rc-input::placeholder { color: #9aa3bb; }
+.rc-input:disabled { background: #f2f4f8; color: #6b7796; }
+.rc-hint { font-size: 11px; color: #9aa3bb; margin-top: 4px; }
+.rc-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 8px; border: none; padding: 8px 16px;
+  font-size: 13px; font-weight: 600; font-family: inherit;
+}
+.rc-btn-primary { background: #435ebe; color: #fff; }
+.rc-btn-success { background: #16a34a; color: #fff; }
+.rc-btn-secondary { background: #eef1fb; color: #3a4fb5; border: 1px solid #d8dfeb; }
+.rc-btn-outline { background: #fff; color: #3a4fb5; border: 1px solid #aeb9e8; }
+.rc-btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 7px; }
+.rc-badge {
+  display: inline-block; padding: 3px 8px; border-radius: 6px;
+  font-size: 11px; font-weight: 600;
+}
+.rc-badge-primary { background: #eef1fb; color: #3a4fb5; }
+.rc-badge-success { background: #e8f6ed; color: #16a34a; }
+.rc-badge-warning { background: #faf1dd; color: #d6932a; }
+.rc-badge-danger { background: #fdeaea; color: #dc2626; }
+.rc-badge-secondary { background: #f1f3f7; color: #6b7796; }
+.rc-radio { display: flex; gap: 6px; align-items: center; font-size: 13px; margin-top: 6px; }
+.rc-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #435ebe; display: inline-block; position: relative; flex-shrink: 0; }
+.rc-dot.on::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: #435ebe; }
+.rc-divider { border: none; border-top: 1px solid #e6ebf3; margin: 14px 0; }
+.rc-h5 { font-size: 13.5px; font-weight: 700; color: #0f1b3d; margin: 0 0 10px; }
+.rc-row { display: flex; gap: 14px; }
+.rc-row > * { flex: 1; min-width: 0; }
+
+/* status pills (from real app css) */
+.rc-pill {
+  display: inline-flex; align-items: center; gap: 5px; border: 1.5px solid;
+  border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.rc-pill i { width: 6px; height: 6px; border-radius: 50%; }
+.rc-pill.pending { border-color: #f59e0b; color: #d97706; } .rc-pill.pending i { background: #f59e0b; }
+.rc-pill.approved { border-color: #10b981; color: #059669; } .rc-pill.approved i { background: #10b981; }
+.rc-pill.rejected { border-color: #ef4444; color: #dc2626; } .rc-pill.rejected i { background: #ef4444; }
+.rc-pill.scheduled { border-color: #3b82f6; color: #2563eb; } .rc-pill.scheduled i { background: #3b82f6; }
+
+/* small field labels used in validasi/submission cards */
+.rc-flabel { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #9aa3bb; margin-bottom: 3px; }
+.rc-fvalue { font-size: 12.5px; font-weight: 600; color: #0f1b3d; }
+.rc-member { font-size: 12.5px; color: #1e2a52; display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+.rc-member em { font-style: normal; color: #9aa3bb; font-size: 11.5px; min-width: 14px; }
+.rc-chip-utama { font-size: 10px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #eef1fb; color: #3a4fb5; }
+
+/* discussion bubbles */
+.rc-disc { background: #fff; border: 1px solid #e6ebf3; border-radius: 10px; padding: 12px 14px; margin-top: 12px; }
+.rc-disc-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+.rc-disc-head b { font-size: 12.5px; }
+.rc-disc-head small { color: #9aa3bb; font-size: 11px; }
+.rc-disc p { font-size: 12.5px; color: #1e2a52; margin: 0; }
+.rc-editor {
+  border: 1px solid #d8dfeb; border-radius: 8px 8px 0 0; padding: 9px 12px;
+  color: #9aa3bb; font-size: 12.5px; background: #fff;
+}
+.rc-editor-bar { border: 1px solid #d8dfeb; border-top: none; border-radius: 0 0 8px 8px; padding: 4px 10px; background: #f8fafc; color: #6b7796; font-size: 11px; display: flex; gap: 12px; }
+
+/* signer modal replica */
+.rc-modal { background: #fff; border-radius: 14px; border: 1px solid #e6ebf3; overflow: hidden; box-shadow: 0 8px 28px rgba(0,0,0,0.10); }
+.rc-modal-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #e6ebf3; font-weight: 700; font-size: 13.5px; color: #0f1b3d; }
+.rc-modal-head span { color: #9aa3bb; font-size: 15px; }
+.rc-modal-body { padding: 14px 16px; background: #f3f4f6; }
+.rc-modal-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.rc-btn-group { display: inline-flex; }
+.rc-btn-group .rc-btn + .rc-btn { border-left: none; border-radius: 0 7px 7px 0; }
+.rc-btn-group .rc-btn:first-child { border-radius: 7px 0 0 7px; }
+.rc-page {
+  background: #fff; margin: 0 auto; width: 300px; min-height: 380px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.18); position: relative;
+  padding: 22px 20px; color: #333;
+}
+.rc-page h4 { font-size: 12px; text-align: center; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 14px; }
+.rc-page p { font-size: 9.5px; text-align: justify; margin: 0 0 7px; }
+.rc-page .sig-line { margin-top: 26px; font-size: 9.5px; text-align: center; }
+.rc-page .sig-space { display: block; height: 56px; }
+.rc-qr-overlay {
+  position: absolute; right: 14px; top: 46%;
+  width: 66px; padding: 4px; background: rgba(255,255,255,0.92);
+  border: 2px dashed #dc3545; text-align: center;
+}
+.rc-qr-overlay small { font-size: 8px; color: #dc2626; font-weight: 600; display: block; margin-top: 2px; }
+.rc-modal-foot { display: flex; justify-content: space-between; padding: 12px 16px; background: #fff; border-top: 1px solid #e6ebf3; }
+.rc-alert-info { background: #eef6fd; border: 1px solid #cfe6f7; color: #2563eb; font-size: 11.5px; border-radius: 8px; padding: 8px 12px; margin-top: 10px; }
+
+/* public verification replica */
+.rc-verify-shell {
+  background: radial-gradient(circle at top left, rgba(13,110,253,0.08), transparent 40%), linear-gradient(180deg, #f6f8fb 0%, #eef3fb 100%);
+  padding: 22px 18px; min-width: 660px;
+}
+.rc-verify-card { max-width: 640px; margin: 0 auto; background: #fff; border-radius: 24px; box-shadow: 0 24px 60px rgba(20,35,90,0.12); overflow: hidden; }
+.rc-verify-head { padding: 20px 22px; border-bottom: 1px solid #e6ebf3; }
+.rc-verify-head h3 { font-size: 17px; margin: 8px 0 6px; color: #0f1b3d; }
+.rc-verify-head p { font-size: 12px; color: #9aa3bb; margin: 0; }
+.rc-verify-body { padding: 20px 22px; }
+.rc-dl { display: grid; grid-template-columns: 120px 1fr; gap: 4px 10px; font-size: 12.5px; }
+.rc-dl dt { color: #9aa3bb; }
+.rc-dl dd { margin: 0; font-weight: 500; color: #1e2a52; }
+.rc-signbox { border: 1px solid #e6ebf3; border-radius: 14px; padding: 10px 12px; margin-top: 8px; font-size: 12.5px; }
+.rc-signbox b { display: block; font-size: 11.5px; color: #9aa3bb; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.rc-signbox .name { color: #1e2a52; font-weight: 600; }
+.rc-signbox small { color: #9aa3bb; }
+.rc-signbox.ok small { color: #16a34a; font-weight: 600; }
+
+/* auth replica */
+.rc-auth { display: flex; min-height: 430px; background: #fff; }
+.rc-auth-left { width: 260px; flex-shrink: 0; padding: 26px 24px; border-right: 1px solid #eef1f6; display: flex; flex-direction: column; }
+.rc-auth-logo { font-weight: 800; font-size: 15px; color: #435ebe; letter-spacing: 0.04em; }
+.rc-auth-title { font-size: 19px; font-weight: 700; color: #0f1b3d; margin: 22px 0 6px; }
+.rc-auth-sub { font-size: 12px; color: #9aa3bb; margin-bottom: 18px; }
+.rc-auth-field { display: flex; align-items: center; gap: 8px; border: 1px solid #d8dfeb; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; background: #fff; }
+.rc-auth-field .ico { width: 15px; height: 15px; border-radius: 4px; background: #25d366; flex-shrink: 0; }
+.rc-auth-field input { border: none; outline: none; font-size: 13px; width: 100%; font-family: inherit; color: #1e2a52; }
+.rc-auth-field input::placeholder { color: #9aa3bb; }
+.rc-otp-row { display: flex; gap: 8px; justify-content: center; margin: 4px 0 16px; }
+.rc-otp-box { width: 38px; height: 46px; border: 1px solid #d8dfeb; border-radius: 8px; background: #fff; display: grid; place-items: center; font-size: 19px; font-weight: 700; color: #0f1b3d; }
+.rc-otp-box.filled { border-color: #435ebe; background: #f0f3fc; }
+.rc-auth-right { flex: 1; background: #f2f4f8; display: grid; place-items: center; padding: 20px; min-width: 0; }
+.rc-auth-right .card-mini { background: #fff; border: 1px solid #e6ebf3; border-radius: 14px; padding: 20px 24px; text-align: center; max-width: 280px; }
+.rc-auth-right h4 { font-size: 14px; margin: 0 0 6px; color: #0f1b3d; }
+.rc-auth-right p { font-size: 11.5px; color: #9aa3bb; margin: 0; }
+.rc-auth-link { font-size: 11.5px; color: #435ebe; text-decoration: none; display: block; text-align: center; margin-top: 12px; }
+
+/* contact slide */
+.contact-list { list-style: none; display: grid; gap: var(--space-md); margin-top: var(--space-xl); max-width: 480px; }
+.contact-list li { display: flex; justify-content: space-between; gap: var(--space-md); border-bottom: var(--rule); padding-bottom: var(--space-md); }
+.contact-list .k { color: var(--color-muted); font-size: var(--text-sm); }
+.contact-list .v { font-weight: 600; font-size: var(--text-md); overflow-wrap: anywhere; min-width: 0; text-align: right; }
+.contact-list .v.to-fill { color: var(--color-muted); font-weight: 500; }
+
+/* ───────────────────────── Motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .slide, .nav-btn, #progress { transition: opacity 120ms linear !important; transform: none !important; }
+}
+
+/* ───────────────────────── Print ───────────────────────── */
+@media print {
+  .slide { position: static; opacity: 1; visibility: visible; transform: none; page-break-after: always; overflow: visible; min-height: auto; }
+  #progress, #navbar { display: none; }
+  .replica-frame { max-height: none; overflow: visible; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<main id="deck">
+
+  <!-- 1 · Cover -->
+  <section class="slide slide-cover" id="slide-1" aria-label="Sampul">
+    <div class="wrap">
+      <p class="kicker">Portofolio · Sistem Informasi</p>
+      <h1 class="cover-title">SAINTIS<span class="accent">.</span></h1>
+      <p class="cover-pitch">Sistem informasi manajemen tugas akhir — dari pengajuan proposal hingga dokumen resmi bertanda tangan QR yang dapat diverifikasi publik.</p>
+      <div class="cover-meta">
+        <span>Universitas Tanjungpura</span>
+        <span>9 peran pengguna</span>
+        <span>3 tahap pengajuan</span>
+      </div>
+      <svg class="qr-motif" width="84" height="84" viewBox="0 0 21 21" aria-hidden="true">
+        <rect x="0" y="0" width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="var(--color-paper)"/><rect x="2" y="2" width="3" height="3"/>
+        <rect x="14" y="0" width="7" height="7"/><rect x="15" y="1" width="5" height="5" fill="var(--color-paper)"/><rect x="16" y="2" width="3" height="3"/>
+        <rect x="0" y="14" width="7" height="7"/><rect x="1" y="15" width="5" height="5" fill="var(--color-paper)"/><rect x="2" y="16" width="3" height="3"/>
+        <rect x="10" y="10" width="2" height="2"/><rect x="13" y="10" width="2" height="2"/><rect x="16" y="10" width="2" height="2"/><rect x="10" y="13" width="2" height="2"/><rect x="13" y="13" width="2" height="2"/><rect x="19" y="13" width="2" height="2"/><rect x="10" y="16" width="2" height="2"/><rect x="16" y="16" width="2" height="2"/><rect x="19" y="19" width="2" height="2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2 · Masalah -->
+  <section class="slide" id="slide-2" aria-label="Masalah">
+    <div class="wrap">
+      <p class="kicker">Masalah</p>
+      <h2>Alur tugas akhir yang dulu dikerjakan manual</h2>
+      <div class="grid-2">
+        <div class="pain-card"><h3><span class="mark">01</span> Berkas berpindah-pindah tangan</h3><p>Mahasiswa menyerahkan proposal, transkrip, dan lembar persetujuan secara fisik ke berbagai meja — mudhilang, sulit dilacak.</p></div>
+        <div class="pain-card"><h3><span class="mark">02</span> Persetujuan berjenjang tanpa jejak</h3><p>Verifikasi dosen hingga pimpinan fakultas berjalan lewat tanda tangan basah dan tidak ada riwayat keputusan yang rapi.</p></div>
+        <div class="pain-card"><h3><span class="mark">03</span> Dokumen resmi dikerjakan ulang</h3><p>SK pembimbing, undangan sidang, dan lembar pengesahan disusun manual satu per satu setiap periode.</p></div>
+        <div class="pain-card"><h3><span class="mark">04</span> Tanda tangan tidak bisa diverifikasi</h3><p>Tidak ada cara bagi pihak luar untuk memastikan dokumen resmi benar-benar sah dan diterbitkan oleh universitas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Solusi -->
+  <section class="slide" id="slide-3" aria-label="Solusi">
+    <div class="wrap">
+      <p class="kicker">Solusi</p>
+      <h2>Satu platform untuk seluruh siklus tugas akhir</h2>
+      <div class="grid-2">
+        <div class="sol-card"><h3><span class="mark">✓</span> Semua tahap jadi digital</h3><p>Pengajuan, verifikasi berjenjang, penjadwalan sidang, hingga pengesahan — semua tercatat dalam satu alur yang bisa dipantau.</p></div>
+        <div class="sol-card"><h3><span class="mark">✓</span> Dokumen resmi otomatis</h3><p>SK dan undangan sidang ter-generate dari template resmi — tidak lagi dikerjakan ulang dari nol.</p></div>
+        <div class="sol-card"><h3><span class="mark">✓</span> Tanda tangan digital ber-QR</h3><p>Setiap penandatangan menempelkan QR pada dokumen PDF, dan siapa pun bisa memverifikasinya lewat halaman publik.</p></div>
+        <div class="sol-card"><h3><span class="mark">✓</span> Notifikasi WhatsApp</h3><p>Diskusi dan perubahan status pengajuan otomatis terkirim ke pihak yang bersangkutan via WhatsApp.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Peran -->
+  <section class="slide" id="slide-4" aria-label="Peran pengguna">
+    <div class="wrap">
+      <p class="kicker">Pengguna</p>
+      <h2>Sembilan peran dalam satu sistem</h2>
+      <div class="role-grid">
+        <div class="role-card"><h3>Mahasiswa</h3><p>Mengajukan tugas akhir &amp; mengunggah berkas</p></div>
+        <div class="role-card"><h3>Dosen</h3><p>Memverifikasi berkas &amp; mendiskusikan pengajuan</p></div>
+        <div class="role-card"><h3>Kajur &amp; Dekan</h3><p>Menetapkan tim &amp; menandatangani dokumen resmi</p></div>
+        <div class="role-card"><h3>Bagian Administrasi</h3><p>Menjadwalkan sidang &amp; menerbitkan SK</p></div>
+        <div class="role-card"><h3>Bagian Akademik</h3><p>Memvalidasi kelengkapan berjenjang</p></div>
+        <div class="role-card"><h3>Katim Akademik</h3><p>Memimpin validasi tim akademik</p></div>
+        <div class="role-card"><h3>Kepala Tata Usaha</h3><p>Mengesahkan alur administrasi</p></div>
+        <div class="role-card"><h3>Perpustakaan</h3><p>Memvalidasi naskah untuk repositori</p></div>
+        <div class="role-card"><h3>Admin</h3><p>Mengelola pengguna &amp; pengaturan sistem</p></div>
+      </div>
+      <p class="role-note">Setiap peran melihat panel dan menu berbeda, terpisah per program studi (multi-tenant).</p>
+    </div>
+  </section>
+
+  <!-- 5 · Alur -->
+  <section class="slide" id="slide-5" aria-label="Alur utama">
+    <div class="wrap">
+      <p class="kicker">Alur Utama</p>
+      <h2>Dari proposal sampai dokumen terverifikasi</h2>
+      <div class="flow">
+        <div class="flow-step"><span class="n">1</span><span class="who">Mahasiswa</span><span class="what">Mengajukan tugas akhir<small>Proposal → Sidang Hasil → Sidang Akhir, dengan berkas sesuai format</small></span></div>
+        <div class="flow-step"><span class="n">2</span><span class="who">Dosen</span><span class="what">Memverifikasi berkas &amp; berdiskusi<small>Verificator: pembimbing &amp; penguji, dengan diskusi dan notifikasi</small></span></div>
+        <div class="flow-step"><span class="n">3</span><span class="who">Bag. Administrasi</span><span class="what">Menjadwalkan sidang &amp; menerbitkan SK<small>SK &amp; undangan otomatis dari template resmi</small></span></div>
+        <div class="flow-step"><span class="n">4</span><span class="who">Bag. Akademik</span><span class="what">Memvalidasi berjenjang<small>Katim akademik hingga kepala tata usaha</small></span></div>
+        <div class="flow-step"><span class="n">5</span><span class="who">Penandatangan</span><span class="what">Menandatangani dokumen dengan QR<small>Dekan, pembimbing, penguji — posisi QR dipilih langsung di dokumen</small></span></div>
+        <div class="flow-step"><span class="n">6</span><span class="who">Publik</span><span class="what">Memverifikasi dokumen<small>Scan QR → halaman verifikasi publik, tanpa perlu login</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Section header -->
+  <section class="slide section-head" id="slide-6" aria-label="Showcase">
+    <div class="wrap">
+      <p class="kicker">Use Case Showcase</p>
+      <h2>Melihat sistem lebih dekat</h2>
+      <p class="lede">Tujuh layar utama — direplikasi langsung dari antarmuka asli aplikasi.</p>
+      <div class="uc-index">
+        <span class="uc-chip">Mahasiswa mengajukan</span>
+        <span class="uc-chip">Dosen memverifikasi</span>
+        <span class="uc-chip">Admin menjadwalkan</span>
+        <span class="uc-chip">Validasi berjenjang</span>
+        <span class="uc-chip">Tanda tangan QR</span>
+        <span class="uc-chip">Verifikasi publik</span>
+        <span class="uc-chip">Login OTP</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · UC Mahasiswa -->
+  <section class="slide uc-slide" id="slide-7" aria-label="Use case mahasiswa">
+    <div class="wrap cols">
+      <div>
+        <p class="kicker">Use Case 01 · Mahasiswa</p>
+        <h2>Mengajukan tugas akhir secara mandiri</h2>
+        <ul class="bullet-list">
+          <li><span class="n">1</span><span>Memilih <strong>jenis pengajuan</strong>: Proposal, Sidang Hasil, atau Sidang Akhir.</span></li>
+          <li><span class="n">2</span><span>Mengisi judul, deskripsi, kelompok keahlian, dan <strong>memilih dosen pembimbing</strong>.</span></li>
+          <li><span class="n">3</span><span>Status pengajuan <strong>terpantau real-time</strong> — menunggu, terjadwal, disetujui, atau ditolak.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="replica-frame">
+          <div class="replica"><div class="rp">
+            <div class="rp-side">
+              <div class="rp-logo">SAINTIS</div>
+              <p class="rp-hello">Halo, Teknik Informatika</p>
+              <div class="rp-user"><div class="rp-ava">RA</div><div><b>Rangga Adista</b><small>Mahasiswa</small></div></div>
+              <p class="rp-menu-title">Menu</p>
+              <ul class="rp-menu">
+                <li><a href="#">▦ Dashboard</a></li>
+                <li class="active"><a href="#">▤ Pengajuan</a></li>
+                <li class="sub active"><a href="#">· Proposal</a></li>
+                <li class="sub"><a href="#">· Sidang Hasil</a></li>
+                <li class="sub"><a href="#">· Sidang Akhir</a></li>
+                <li><a href="#">▣ Profil</a></li>
+                <li><a href="#">⏻ Logout</a></li>
+              </ul>
+            </div>
+            <div class="rp-main">
+              <p class="rp-title">Tambah — Data Proposal</p>
+              <div class="rc-card">
+                <span class="rc-label">Jenis Pengajuan</span>
+                <div class="rc-radio"><span class="rc-dot on"></span> Pengajuan</div>
+                <div class="rc-radio"><span class="rc-dot"></span> Pengarsipan (Sudah Seminar/Sidang)</div>
+                <hr class="rc-divider">
+                <div class="rc-row">
+                  <div>
+                    <span class="rc-label">JUDUL SKRIPSI</span>
+                    <div class="rc-input">Implementasi Algoritma K-Means untuk Klasterisasi Data Akademik</div>
+                    <span class="rc-label" style="margin-top:12px">Deskripsi</span>
+                    <div class="rc-editor">Penelitian ini mengklasterisasi data akademik mahasiswa…</div>
+                    <div class="rc-editor-bar"><b>B</b> <i>I</i> ¶1 ¶• 🔗</div>
+                  </div>
+                  <div>
+                    <span class="rc-label">Kelompok Keahlian</span>
+                    <div class="rc-select">Rekayasa Perangkat Lunak ▾</div>
+                    <span class="rc-label" style="margin-top:12px">Pilih Dosen Pembimbing</span>
+                    <div class="rc-select">Dr. H. Bambang Suryanto, M.T. ▾</div>
+                    <div class="rc-select" style="margin-top:8px">Rina Kusuma Wardani, M.Kom. ▾</div>
+                    <div style="margin-top:8px"><span class="rc-btn rc-btn-outline rc-btn-sm">＋ Tambah Dosen Pembimbing</span></div>
+                  </div>
+                </div>
+                <div style="margin-top:16px"><span class="rc-btn rc-btn-primary">⬆ Upload</span></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+        <p class="replica-caption">Replika antarmuka: form pengajuan mahasiswa (panel Proposal)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · UC Dosen -->
+  <section class="slide uc-slide" id="slide-8" aria-label="Use case dosen">
+    <div class="wrap cols">
+      <div>
+        <p class="kicker">Use Case 02 · Dosen</p>
+        <h2>Memverifikasi berkas &amp; berdiskusi</h2>
+        <ul class="bullet-list">
+          <li><span class="n">1</span><span>Meninjau berkas mahasiswa dan <strong>memberi keputusan</strong> pada tiap pengajuan.</span></li>
+          <li><span class="n">2</span><span>Berdiskusi langsung di dalam sistem — <strong>otomatis terkirim notifikasi WhatsApp</strong> ke mahasiswa dan tim.</span></li>
+          <li><span class="n">3</span><span>Semua diskusi <strong>terdokumentasi</strong> per pengajuan, lengkap dengan peran dan waktu.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="replica-frame">
+          <div class="replica"><div class="rp">
+            <div class="rp-side">
+              <div class="rp-logo">SAINTIS</div>
+              <p class="rp-hello">Halo, Teknik Informatika</p>
+              <div class="rp-user"><div class="rp-ava">BS</div><div><b>Dr. H. Bambang Suryanto</b><small>Dosen</small></div></div>
+              <p class="rp-menu-title">Menu</p>
+              <ul class="rp-menu">
+                <li><a href="#">▦ Dashboard</a></li>
+                <li class="active"><a href="#">▤ Pengajuan</a></li>
+                <li><a href="#">✓ Validasi</a></li>
+                <li><a href="#">▤ Pengesahan</a></li>
+                <li><a href="#">▣ Profil</a></li>
+              </ul>
+            </div>
+            <div class="rp-main">
+              <p class="rp-title">Detail Diskusi Pengajuan — Proposal</p>
+              <div class="rc-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap">
+                  <b style="font-size:14px; color:#0f1b3d">Implementasi Algoritma K-Means untuk Klasterisasi Data Akademik</b>
+                  <span class="rc-pill pending"><i></i>Menunggu Verifikasi</span>
+                </div>
+                <hr class="rc-divider">
+                <p style="font-size:11.5px; color:#9aa3bb; margin:0 0 10px">Catatan: diskusi otomatis terkirim notifikasi via <b style="color:#16a34a">WhatsApp</b> ke mahasiswa, staff administrasi, dan tim dosen yang bersangkutan.</p>
+                <div class="rc-editor">Tambah diskusi jika memang diperlukan</div>
+                <div style="text-align:right; margin-top:6px"><span class="rc-btn rc-btn-primary rc-btn-sm">Kirim</span></div>
+                <div class="rc-disc">
+                  <div class="rc-disc-head"><b>Dr. H. Bambang Suryanto, M.T.</b><small>Role: Dosen · 2 hari yang lalu</small></div>
+                  <p>Bab 3 masih menggunakan dataset lama, mohon diperbarui dengan data tahun akademik berjalan sebelum sidang hasil.</p>
+                </div>
+                <div class="rc-disc">
+                  <div class="rc-disc-head"><b>Rangga Adista</b><small>Role: Mahasiswa · 1 hari yang lalu</small></div>
+                  <p>Baik Pak, dataset sudah saya ganti dan akan saya unggah ulang hari ini.</p>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+        <p class="replica-caption">Replika antarmuka: tab diskusi pada detail pengajuan</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · UC Admin jadwal -->
+  <section class="slide uc-slide" id="slide-9" aria-label="Use case administrasi">
+    <div class="wrap cols">
+      <div>
+        <p class="kicker">Use Case 03 · Bagian Administrasi</p>
+        <h2>Menjadwalkan sidang &amp; menerbitkan SK</h2>
+        <ul class="bullet-list">
+          <li><span class="n">1</span><span>Melihat <strong>permintaan jadwal</strong> dari mahasiswa, lalu menetapkan jadwal sidang resmi.</span></li>
+          <li><span class="n">2</span><span>Menetapkan ruangan <strong>offline maupun online</strong> (URL meeting room).</span></li>
+          <li><span class="n">3</span><span>Setelah disetujui, <strong>SK pembimbing &amp; penguji terbit otomatis</strong> dari template resmi.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="replica-frame">
+          <div class="replica"><div class="rp">
+            <div class="rp-side">
+              <div class="rp-logo">SAINTIS</div>
+              <p class="rp-hello">Halo, Teknik Informatika</p>
+              <div class="rp-user"><div class="rp-ava">DA</div><div><b>Dwi Astuti</b><small>Bagian Administrasi</small></div></div>
+              <p class="rp-menu-title">Menu</p>
+              <ul class="rp-menu">
+                <li><a href="#">▦ Dashboard</a></li>
+                <li class="active"><a href="#">▤ Pengajuan</a></li>
+                <li><a href="#">✓ Validasi</a></li>
+                <li><a href="#">▤ Final Step</a></li>
+                <li><a href="#">▣ Profil</a></li>
+              </ul>
+            </div>
+            <div class="rp-main">
+              <p class="rp-title">Ubah — Pengajuan Sidang Hasil</p>
+              <div class="rc-card">
+                <span class="rc-label">Permintaan Jadwal Seminar</span>
+                <div class="rc-input" style="color:#6b7796; background:#f2f4f8">12-01-2026 09:00</div>
+                <p class="rc-hint">Merupakan permintaan jadwal seminar oleh mahasiswa.</p>
+                <hr class="rc-divider">
+                <p class="rc-h5">Silahkan tetapkan jadwal seminar mahasiswa</p>
+                <div class="rc-row">
+                  <div>
+                    <span class="rc-label">Jumlah SKS saat ini</span>
+                    <div class="rc-input">102</div>
+                    <span class="rc-label" style="margin-top:12px">IPK saat ini</span>
+                    <div class="rc-input">3.62</div>
+                  </div>
+                  <div>
+                    <span class="rc-label">Tentukan jadwal sidang</span>
+                    <div class="rc-input">16-01-2026 09:00</div>
+                    <span class="rc-label" style="margin-top:12px">Tentukan Ruangan Offline / Online</span>
+                    <div class="rc-input">Ruang Sidang A / R.01</div>
+                    <p class="rc-hint" style="color:#dc2626">Catatan: jika ruangan berupa online maka sertakan url meeting room</p>
+                  </div>
+                </div>
+                <div style="text-align:right; margin-top:16px"><span class="rc-btn rc-btn-primary">Simpan Perubahan</span></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+        <p class="replica-caption">Replika antarmuka: penetapan jadwal sidang</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · UC Akademik validasi -->
+  <section class="slide uc-slide" id="slide-10" aria-label="Use case bagian akademik">
+    <div class="wrap cols">
+      <div>
+        <p class="kicker">Use Case 04 · Bagian Akademik</p>
+        <h2>Validasi penerimaan skripsi berjenjang</h2>
+        <ul class="bullet-list">
+          <li><span class="n">1</span><span>Meninjau kelengkapan pengajuan dalam <strong>satu kartu ringkas</strong>: identitas, jadwal, ruangan, tim.</span></li>
+          <li><span class="n">2</span><span>Membuka dokumen resmi terkait — <strong>SK, berita acara, lembar pengesahan</strong> — langsung dari sistem.</span></li>
+          <li><span class="n">3</span><span>Menandatangani digital <strong>sebagai TU Prodi</strong> untuk menyelesaikan validasi.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="replica-frame">
+          <div class="replica"><div class="rp">
+            <div class="rp-side">
+              <div class="rp-logo">SAINTIS</div>
+              <p class="rp-hello">Halo, Teknik Informatika</p>
+              <div class="rp-user"><div class="rp-ava">FA</div><div><b>Fajar Nugroho</b><small>Bagian Akademik</small></div></div>
+              <p class="rp-menu-title">Menu</p>
+              <ul class="rp-menu">
+                <li><a href="#">▤ Pengajuan</a></li>
+                <li class="active"><a href="#">✓ Validasi</a></li>
+                <li><a href="#">▣ Profil</a></li>
+              </ul>
+            </div>
+            <div class="rp-main">
+              <p class="rp-title">Validasi Penerimaan Skripsi</p>
+              <div class="rc-card">
+                <div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start">
+                  <b style="font-size:15px; color:#0f1b3d; max-width:340px">Implementasi Algoritma K-Means untuk Klasterisasi Data Akademik</b>
+                  <div style="text-align:right">
+                    <span class="rc-badge" style="background:#faf1dd; color:#d6932a">● Menunggu Validasi</span>
+                    <div class="rc-hint" style="margin-top:4px">2025/2026 · Ganjil</div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; margin-top:10px">
+                  <div class="rp-ava">RA</div><b style="font-size:12.5px">Rangga Adista</b><span style="color:#9aa3bb">· D1041221027</span>
+                </div>
+                <hr class="rc-divider">
+                <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px">
+                  <div><div class="rc-flabel">Tanggal Pengajuan Sidang</div><div class="rc-fvalue">05 Jan 2026</div></div>
+                  <div><div class="rc-flabel">Tanggal Sidang</div><div class="rc-fvalue">16 Jan 2026 · 09:00</div></div>
+                  <div><div class="rc-flabel">Ruangan Sidang</div><div class="rc-fvalue">R.01</div></div>
+                  <div><div class="rc-flabel">Kelompok Keahlian</div><div class="rc-fvalue">Rekayasa Perangkat Lunak</div></div>
+                </div>
+                <hr class="rc-divider">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+                  <div>
+                    <div class="rc-flabel">Dosen Pembimbing</div>
+                    <div class="rc-member"><em>1.</em> Dr. H. Bambang Suryanto, M.T. <span class="rc-chip-utama">Utama</span></div>
+                    <div class="rc-member"><em>2.</em> Rina Kusuma Wardani, M.Kom.</div>
+                  </div>
+                  <div>
+                    <div class="rc-flabel">Dosen Penguji</div>
+                    <div class="rc-member"><em>1.</em> Dr. Agus Prasetyo, M.T. <span class="rc-chip-utama">Utama</span></div>
+                    <div class="rc-member"><em>2.</em> Yoga Pratama, M.Kom.</div>
+                  </div>
+                </div>
+                <hr class="rc-divider">
+                <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap">
+                  <div style="display:flex; gap:8px">
+                    <span class="rc-btn rc-btn-sm" style="border:1px solid #d8dfeb; background:#fff; color:#6b7796">👁 Lihat Skripsi</span>
+                    <span class="rc-btn rc-btn-sm" style="border:1px solid #d8dfeb; background:#fff; color:#6b7796">▤ Dokumen Resmi</span>
+                  </div>
+                  <span class="rc-btn rc-btn-success rc-btn-sm">✍ Sign as TU Prodi</span>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+        <p class="replica-caption">Replika antarmuka: kartu validasi penerimaan skripsi</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · UC Signer -->
+  <section class="slide uc-slide" id="slide-11" aria-label="Use case penandatangan">
+    <div class="wrap cols">
+      <div>
+        <p class="kicker">Use Case 05 · Penandatangan</p>
+        <h2>Menandatangani dokumen dengan QR</h2>
+        <ul class="bullet-list">
+          <li><span class="n">1</span><span>Pratinjau dokumen PDF langsung di browser, <strong>berpindah halaman</strong> bila perlu.</span></li>
+          <li><span class="n">2</span><span><strong>Menyeret QR</strong> ke posisi yang dipilih — koordinat tersimpan presisi.</span></li>
+          <li><span class="n">3</span><span>Satu tanda tangan per peran; setelah dikonfirmasi, <strong>tertanam permanen di PDF</strong>.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="replica-frame">
+          <div class="replica" style="min-width:660px; padding:16px; background:#f6f8fb">
+            <div class="rc-modal">
+              <div class="rc-modal-head">Place QR Code on Document <span>✕</span></div>
+              <div class="rc-modal-body">
+                <div class="rc-modal-toolbar">
+                  <span class="rc-btn-group">
+                    <span class="rc-btn rc-btn-sm" style="border:1px solid #d8dfeb; background:#fff; color:#6b7796">‹ Previous</span>
+                    <span class="rc-btn rc-btn-sm" style="border:1px solid #d8dfeb; background:#fff; color:#6b7796; border-left:none">Next ›</span>
+                  </span>
+                  <span class="rc-badge rc-badge-secondary">Page 1 of 3</span>
+                </div>
+                <div class="rc-page">
+                  <h4>Lembar Pengesahan</h4>
+                  <p>Lembar pengesahan ini menyatakan bahwa skripsi dengan judul "Implementasi Algoritma K-Means untuk Klasterisasi Data Akademik" karya Rangga Adista (NIM D1041221027) telah disetujui dan sah sebagai salah satu syarat memperoleh gelar Sarjana Teknik pada Program Studi Teknik Informatika, Fakultas Teknik, Universitas Tanjungpura.</p>
+                  <p>Pontianak, 20 Januari 2026</p>
+                  <div class="sig-line">Dekan,<span class="sig-space"></span>Prof. Dr. H. Sutrisno Hadi, M.S.</div>
+                  <div class="rc-qr-overlay">
+                    <svg width="54" height="54" viewBox="0 0 21 21" aria-hidden="true">
+                      <rect fill="#0f172a" x="0" y="0" width="7" height="7"/><rect fill="#fff" x="1" y="1" width="5" height="5"/><rect fill="#0f172a" x="2" y="2" width="3" height="3"/>
+                      <rect fill="#0f172a" x="14" y="0" width="7" height="7"/><rect fill="#fff" x="15" y="1" width="5" height="5"/><rect fill="#0f172a" x="16" y="2" width="3" height="3"/>
+                      <rect fill="#0f172a" x="0" y="14" width="7" height="7"/><rect fill="#fff" x="1" y="15" width="5" height="5"/><rect fill="#0f172a" x="2" y="16" width="3" height="3"/>
+                      <rect fill="#0f172a" x="10" y="10" width="2" height="2"/><rect fill="#0f172a" x="13" y="10" width="2" height="2"/><rect fill="#0f172a" x="10" y="13" width="2" height="2"/><rect fill="#0f172a" x="16" y="13" width="2" height="2"/><rect fill="#0f172a" x="13" y="16" width="2" height="2"/><rect fill="#0f172a" x="17" y="17" width="2" height="2"/><rect fill="#0f172a" x="10" y="16" width="2" height="2"/>
+                    </svg>
+                    <small>Geser untuk atur posisi</small>
+                  </div>
+                </div>
+                <div class="rc-alert-info">ℹ Drag the QR code on the document to place it. Navigate pages to choose the right page.</div>
+              </div>
+              <div class="rc-modal-foot">
+                <span class="rc-btn rc-btn-sm" style="border:1px solid #d8dfeb; background:#fff; color:#6b7796">Cancel</span>
+                <span class="rc-btn rc-btn-primary rc-btn-sm">✓ Confirm Sign</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="replica-caption">Replika antarmuka: modal penandatanganan dokumen (document signer)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · UC Publik verifikasi -->
+  <section class="slide uc-slide" id="slide-12" aria-label="Use case verifikasi publik">
+    <div class="wrap cols">
+      <div>
+        <p class="kicker">Use Case 06 · Publik</p>
+        <h2>Siapa pun bisa memverifikasi dokumen</h2>
+        <ul class="bullet-list">
+          <li><span class="n">1</span><span>Scan QR pada dokumen → terbuka <strong>halaman verifikasi publik</strong>, tanpa login.</span></li>
+          <li><span class="n">2</span><span>Halaman menampilkan <strong>identitas mahasiswa, status dokumen, dan daftar penandatangan</strong> beserta waktu.</span></li>
+          <li><span class="n">3</span><span>URL verifikasi <strong>bertanda tangan (signed URL)</strong> — tidak bisa dipalsukan.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="replica-frame">
+          <div class="replica">
+            <div class="rc-verify-shell">
+              <div class="rc-verify-card">
+                <div class="rc-verify-head">
+                  <span class="rc-badge rc-badge-success">Dokumen Terverifikasi</span>
+                  <h3>Implementasi Algoritma K-Means untuk Klasterisasi Data Akademik</h3>
+                  <p>Halaman ini membuktikan bahwa dokumen resmi final step berasal dari sistem SAINTIS dan ditautkan melalui URL verifikasi publik yang sah.</p>
+                </div>
+                <div class="rc-verify-body">
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px">
+                    <div>
+                      <p class="rc-h5">Identitas Pengajuan</p>
+                      <dl class="rc-dl">
+                        <dt>Mahasiswa</dt><dd>Rangga Adista</dd>
+                        <dt>NIM</dt><dd>D1041221027</dd>
+                        <dt>Program Studi</dt><dd>Teknik Informatika</dd>
+                        <dt>Status</dt><dd>Disetujui</dd>
+                      </dl>
+                    </div>
+                    <div>
+                      <p class="rc-h5">Status Dokumen Resmi</p>
+                      <div style="display:flex; gap:6px; flex-wrap:wrap">
+                        <span class="rc-badge rc-badge-success">Pengesahan Lengkap</span>
+                        <span class="rc-badge rc-badge-success">Penyerahan Lengkap</span>
+                      </div>
+                    </div>
+                  </div>
+                  <hr class="rc-divider">
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px">
+                    <div>
+                      <p class="rc-h5">Pengesahan</p>
+                      <div class="rc-signbox ok"><b>Dekan</b><span class="name">Prof. Dr. H. Sutrisno Hadi, M.S.</span><small>✓ 20/01/2026 10:42</small></div>
+                      <div class="rc-signbox ok"><b>Pembimbing Utama</b><span class="name">Dr. H. Bambang Suryanto, M.T.</span><small>✓ 20/01/2026 11:15</small></div>
+                    </div>
+                    <div>
+                      <p class="rc-h5">Penyerahan</p>
+                      <div class="rc-signbox ok"><b>Pembimbing 1</b><span class="name">Dr. H. Bambang Suryanto, M.T.</span><small>✓ 21/01/2026 08:30</small></div>
+                      <div class="rc-signbox ok"><b>Pembimbing 2</b><span class="name">Rina Kusuma Wardani, M.Kom.</span><small>✓ 21/01/2026 09:02</small></div>
+                      <div class="rc-signbox ok"><b>Penguji 1</b><span class="name">Dr. Agus Prasetyo, M.T.</span><small>✓ 21/01/2026 09:40</small></div>
+                      <div class="rc-signbox"><b>Penguji 2</b><span class="name">Yoga Pratama, M.Kom.</span><small>Belum menyetujui</small></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="replica-caption">Replika antarmuka: halaman verifikasi dokumen resmi (publik)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · UC Login OTP -->
+  <section class="slide uc-slide" id="slide-13" aria-label="Use case login OTP">
+    <div class="wrap cols">
+      <div>
+        <p class="kicker">Use Case 07 · Semua Pengguna</p>
+        <h2>Login &amp; aktivasi aman dengan OTP</h2>
+        <ul class="bullet-list">
+          <li><span class="n">1</span><span>Login cukup dengan <strong>nomor WhatsApp</strong> — tanpa perlu mengingat password.</span></li>
+          <li><span class="n">2</span><span>Kode OTP dikirim via WhatsApp, <strong>masukkan 6 digit</strong> untuk masuk.</span></li>
+          <li><span class="n">3</span><span>Data mahasiswa <strong>tersinkron otomatis dari SPOTA</strong>, akun diaktifasi via OTP.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="replica-frame">
+          <div class="replica">
+            <div class="rc-auth">
+              <div class="rc-auth-left">
+                <div class="rc-auth-logo">SAINTIS</div>
+                <p class="rc-auth-title">Verifikasi OTP</p>
+                <p class="rc-auth-sub">Masukan kode OTP yang dikirim ke WhatsApp 08123456789.</p>
+                <div class="rc-otp-row">
+                  <div class="rc-otp-box filled">4</div>
+                  <div class="rc-otp-box filled">7</div>
+                  <div class="rc-otp-box filled">2</div>
+                  <div class="rc-otp-box filled">9</div>
+                  <div class="rc-otp-box filled">1</div>
+                  <div class="rc-otp-box"> </div>
+                </div>
+                <span class="rc-btn rc-btn-primary" style="width:100%; justify-content:center">Verifikasi &amp; Login</span>
+                <a class="rc-auth-link" href="#">Ganti Nomor</a>
+                <a class="rc-auth-link" href="#" style="margin-top:4px">Kembali ke Login Username</a>
+              </div>
+              <div class="rc-auth-right">
+                <div class="card-mini">
+                  <h4>Keamanan Ekstra</h4>
+                  <p>Kode OTP bersifat rahasia. Jangan berikan kepada siapapun, termasuk pihak yang mengaku dari admin.</p>
+                  <div class="rc-auth-field" style="margin:14px 0 0">
+                    <span class="ico"></span>
+                    <input placeholder="Nomor WhatsApp (Contoh: 08123456789)">
+                  </div>
+                  <span class="rc-btn rc-btn-success" style="width:100%; justify-content:center; margin-top:10px">Kirim OTP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="replica-caption">Replika antarmuka: login WhatsApp &amp; verifikasi OTP</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · Sorotan teknis -->
+  <section class="slide" id="slide-14" aria-label="Sorotan teknis">
+    <div class="wrap">
+      <p class="kicker">Sorotan Teknis</p>
+      <h2>Tiga hal yang membuat SAINTIS berbeda</h2>
+      <div class="grid-3">
+        <div class="sol-card"><h3><span class="mark">01</span> Tanda tangan QR yang bisa diverifikasi</h3><p>Setiap peran menempelkan QR pada dokumen PDF. Siapa pun yang memindai akan tiba di halaman verifikasi publik yang menampilkan penandatangan, waktu, dan nomor dokumen.</p></div>
+        <div class="sol-card"><h3><span class="mark">02</span> Dokumen resmi otomatis</h3><p>SK pembimbing, undangan, dan lembar pengesahan lahir dari template resmi universitas — mengisi data mahasiswa, tim, dan jadwal secara otomatis.</p></div>
+        <div class="sol-card"><h3><span class="mark">03</span> Arsip terstruktur di Google Drive</h3><p>Seluruh berkas mahasiswa tersimpan rapi per angkatan di Google Drive, terintegrasi langsung dari sistem.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 · Skala -->
+  <section class="slide" id="slide-15" aria-label="Skala sistem">
+    <div class="wrap">
+      <p class="kicker">Skala Sistem</p>
+      <h2>Indikator skala pembangunan</h2>
+      <div class="stat-row">
+        <div class="stat"><b>9</b><span>peran pengguna</span></div>
+        <div class="stat"><b>3</b><span>jenis pengajuan</span></div>
+        <div class="stat"><b>84</b><span>controller aplikasi</span></div>
+        <div class="stat"><b>±269</b><span>halaman antarmuka</span></div>
+        <div class="stat"><b>79</b><span>migrasi basis data</span></div>
+        <div class="stat"><b>58</b><span>berkas pengujian</span></div>
+        <div class="stat"><b>11</b><span>pekerjaan antrean</span></div>
+        <div class="stat"><b>6</b><span>skenario uji beban</span></div>
+      </div>
+      <p class="stat-note">Angka dihitung langsung dari kode sumber proyek.</p>
+    </div>
+  </section>
+
+  <!-- 16 · Teknologi -->
+  <section class="slide" id="slide-16" aria-label="Teknologi">
+    <div class="wrap">
+      <p class="kicker">Teknologi</p>
+      <h2>Dibangun di atas fondasi yang sudah teruji</h2>
+      <div class="grid-3">
+        <div class="tech-card"><h3 style="margin-bottom:4px">Laravel 12 · PHP 8.2</h3><p>Kerangka aplikasi utama — routing, otentikasi, antrean, dan validasi data.</p></div>
+        <div class="tech-card"><h3 style="margin-bottom:4px">Blade · Bootstrap</h3><p>Antarmuka server-rendered yang responsif untuk 9 panel peran.</p></div>
+        <div class="tech-card"><h3 style="margin-bottom:4px">MySQL</h3><p>Basis data relasional dengan 79 migrasi terstruktur.</p></div>
+        <div class="tech-card"><h3 style="margin-bottom:4px">Google Drive API</h3><p>Penyimpanan berkas mahasiswa per angkatan, terintegrasi OAuth.</p></div>
+        <div class="tech-card"><h3 style="margin-bottom:4px">WhatsApp OTP</h3><p>Login tanpa password &amp; notifikasi diskusi real-time.</p></div>
+        <div class="tech-card"><h3 style="margin-bottom:4px">Docker · k6</h3><p>Deploy terkontainerisasi, uji beban 6 skenario untuk performa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17 · Penutup -->
+  <section class="slide" id="slide-17" aria-label="Penutup">
+    <div class="wrap">
+      <p class="kicker">Penutup</p>
+      <h2 style="font-size:clamp(30px,4.5vw,52px)">Sistem yang dipakai nyata,<br>dibangun dari nol hingga tervalidasi.</h2>
+      <p class="lede" style="margin-top:var(--space-lg)">SAINTIS menggantikan alur administrasi tugas akhir manual dengan platform digital yang lengkap — dari pengajuan sampai dokumen resmi yang dapat diverifikasi publik.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav id="navbar" aria-label="Navigasi slide">
+  <span id="counter">1 / 17</span>
+  <div class="nav-btns">
+    <button class="nav-btn" id="btnPrev" aria-label="Slide sebelumnya">←</button>
+    <button class="nav-btn" id="btnNext" aria-label="Slide berikutnya">→</button>
+  </div>
+</nav>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var progress = document.getElementById('progress');
+  var counter = document.getElementById('counter');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+  var current = 0;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function show(index) {
+    if (index < 0) index = 0;
+    if (index > slides.length - 1) index = slides.length - 1;
+    slides.forEach(function (s, i) {
+      s.classList.toggle('is-active', i === index);
+      if (i === index) s.setAttribute('aria-hidden', 'false');
+      else s.setAttribute('aria-hidden', 'true');
+    });
+    current = index;
+    progress.style.width = (((current + 1) / slides.length) * 100) + '%';
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === slides.length - 1;
+    if (history.replaceState) history.replaceState(null, '', '#slide-' + (current + 1));
+  }
+
+  btnPrev.addEventListener('click', function () { show(current - 1); });
+  btnNext.addEventListener('click', function () { show(current + 1); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') {
+      if (e.key === ' ' || e.key === 'Enter') {
+        var tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'BUTTON') return;
+      }
+      e.preventDefault(); show(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); show(current - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault(); show(0);
+    } else if (e.key === 'End') {
+      e.preventDefault(); show(slides.length - 1);
+    }
+  });
+
+  // touch swipe
+  var touchX = null, touchY = null;
+  document.addEventListener('touchstart', function (e) {
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    var dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      show(current + (dx < 0 ? 1 : -1));
+    }
+    touchX = null; touchY = null;
+  }, { passive: true });
+
+  // deep link on load + hashchange
+  function fromHash() {
+    var m = (location.hash || '').match(/^#slide-(\d+)$/);
+    if (m) show(Math.min(Math.max(parseInt(m[1], 10) - 1, 0), slides.length - 1));
+    else show(0);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>
